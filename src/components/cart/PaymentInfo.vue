@@ -1,0 +1,103 @@
+<template>
+  <HeaderSection />
+  <div class="forms">
+    <div class="ship">
+      <h1>Payment Information</h1>
+      <div class="col">
+        <label>Card Number</label>
+        <input type="number" placeholder="card number" class="singleinput" required />
+      </div>
+      <div class="row">
+        <div class="col">
+          <label>Expiry Date</label>
+          <input type="number" placeholder="MM/DD" class="doubleinput" required />
+        </div>
+        <div class="col">
+          <label for="FirstName">CVV</label>
+          <input type="number" placeholder="cvv" class="doubleinput" />
+        </div>
+      </div>
+    </div>
+    <div class="shipbtns">
+      <router-link to="/cart/shipping"><button class="shipbtn">Back</button></router-link>
+      <router-link to="/cart/success"><button class="shipbtn">Continue</button></router-link>
+    </div>
+  </div>
+  <FooterSection />
+</template>
+<script setup>
+import HeaderSection from '../Home/HeaderSection.vue'
+import FooterSection from '../Home/FooterSection.vue'
+import { useRoute } from 'vue-router'
+const route = useRoute()
+const total = route.query.total
+console.log(total)
+</script>
+<style scoped>
+.forms {
+  background-color: black;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/attachments/gen-images/public/gaming-background-weX1owLfXfsX3cX5Zva6oiQ8oT0IVA.jpg');
+  background-size: cover;
+  height: 100vh;
+  color: white;
+  padding: 20px;
+}
+.ship {
+  background-color: transparent;
+  border-width: 2px;
+  border-style: solid;
+  border-color: gray;
+  margin-left: 450px;
+  margin-top: 120px;
+  height: 370px;
+  width: 500px;
+  padding: 10px;
+}
+label {
+  color: white;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+}
+.doubleinput {
+  height: 30px;
+  width: 220px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  padding: 5px;
+}
+input {
+  background-color: black;
+  color: gray;
+  border: 5px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: gray;
+  border-radius: 5px;
+}
+.singleinput {
+  height: 30px;
+  width: 470px;
+}
+.shipbtns {
+  margin-top: 20px;
+  width: 500px;
+  display: flex;
+  justify-content: space-between;
+  margin-left: 460px;
+}
+.shipbtn {
+  background-color: lightcyan;
+  color: black;
+  height: 50px;
+  width: 120px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+</style>
